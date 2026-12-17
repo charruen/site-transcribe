@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ChevronDown, RotateCcw, SlidersHorizontal, Sparkles, Users } from "lucide-react";
-import { DEFAULT_CUSTOM_VOCABULARY, parseCustomVocabulary } from "@/lib/constants";
+import { ChevronDown, SlidersHorizontal, Sparkles, Trash2, Users } from "lucide-react";
+import { parseCustomVocabulary } from "@/lib/constants";
 import type { TranscriptionMode } from "@/types/transcription";
 
 interface SettingsAccordionProps {
@@ -23,7 +23,7 @@ export function SettingsAccordion({
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
   const vocabCount = parseCustomVocabulary(vocabulary).length;
-  const isDefaultVocab = vocabulary.trim() === DEFAULT_CUSTOM_VOCABULARY.trim();
+  const isEmptyVocab = vocabulary.trim().length === 0;
 
   return (
     <section
@@ -46,8 +46,10 @@ export function SettingsAccordion({
               Paramètres rapides
             </div>
             <div className="text-xs text-zinc-400 truncate">
-              {mode === "smart" ? "Smart transcription" : "Speaker labels"} ·{" "}
-              {vocabCount} termes
+              {mode === "smart" ? "Smart transcription" : "Speaker labels"}
+              {vocabCount > 0
+                ? ` · ${vocabCount} ${vocabCount > 1 ? "termes" : "terme"}`
+                : ""}
             </div>
           </div>
         </div>
@@ -127,27 +129,27 @@ export function SettingsAccordion({
                 htmlFor="custom-vocabulary-input"
                 className="text-xs font-medium uppercase tracking-wider text-zinc-400"
               >
-                Vocabulaire personnalisé ({vocabCount}/1000)
+                Vocabulaire personnalisé (optionnel)
               </label>
 
               <button
                 type="button"
-                disabled={disabled || isDefaultVocab}
-                onClick={() => onVocabularyChange(DEFAULT_CUSTOM_VOCABULARY)}
-                className="min-h-[44px] px-2.5 -my-2 inline-flex items-center gap-1.5 rounded-lg text-xs font-medium text-blue-400 hover:text-blue-300 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none transition-transform"
+                disabled={disabled || isEmptyVocab}
+                onClick={() => onVocabularyChange("")}
+                className="min-h-[44px] px-2.5 -my-2 inline-flex items-center gap-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none transition-transform"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Réinitialiser</span>
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Effacer</span>
               </button>
             </div>
 
             <textarea
               id="custom-vocabulary-input"
-              rows={4}
+              rows={3}
               disabled={disabled}
               value={vocabulary}
               onChange={(e) => onVocabularyChange(e.target.value)}
-              placeholder="Sigles, noms propres, instances..."
+              placeholder="Optionnel — ex : noms propres rares, sigles spécifiques, séparés par des virgules"
               className="w-full rounded-xl border border-white/10 bg-[#1A1A1F] px-3.5 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-blue-400/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 leading-relaxed"
             />
             <p className="text-[11px] text-zinc-500">

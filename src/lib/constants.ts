@@ -1,5 +1,4 @@
-export const DEFAULT_CUSTOM_VOCABULARY =
-  "CVL, CAVL, CA, MDLE, MDL, CD, CHS, CESCE, CPE, PLE, HSE, NSI, BTS CRCI, PMR, CDI, Pronote, Atrium, M. Fernandez, M. Amalric, Mme Dejean, M. Antar, M. Baccam, Mme Ennasri, M. Barbier, Mandela, Pagnol, Joliot-Curie, Lycée Jean Perrin";
+export const DEFAULT_CUSTOM_VOCABULARY = "";
 
 export const TRANSCRIPTION_MODEL = "gemini-transcribe-1";
 export const DEFAULT_LANGUAGE_CODE = "fr-FR";
