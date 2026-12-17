@@ -160,8 +160,7 @@ export function formatForNotebookLM(
         timeStyle: "short",
       });
 
-  const titleLine =
-    meta?.title?.trim() || "Transcription de réunion — Lycée Jean Perrin";
+  const titleLine = meta?.title?.trim() || "Transcription audio";
   const modeLabel =
     meta?.mode === "speaker"
       ? "Identification des intervenants"

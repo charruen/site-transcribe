@@ -96,7 +96,7 @@ function buildDefaultTitle(): string {
     hour: "2-digit",
     minute: "2-digit",
   });
-  return `Réunion CVL — ${datePart} ${timePart}`;
+  return `Transcription — ${datePart} ${timePart}`;
 }
 
 export function TranscribeApp() {
@@ -560,10 +560,10 @@ export function TranscribeApp() {
         <div className="mx-auto max-w-lg px-4 h-14 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-[17px] font-semibold tracking-[-0.015em] text-white truncate">
-              CVL Transcribe
+              Transcribe
             </h1>
             <p className="text-[11px] text-zinc-400 truncate">
-              Lycée Jean Perrin · FR
+              Transcription audio · FR
             </p>
           </div>
 
@@ -692,7 +692,7 @@ export function TranscribeApp() {
               aria-hidden="true"
             />
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Éviter d&apos;envoyer des réunions confidentielles (ex : Conseil de Discipline) sur le palier gratuit.
+              Éviter d&apos;envoyer des audios confidentiels sur le palier gratuit.
             </p>
           </div>
         </section>

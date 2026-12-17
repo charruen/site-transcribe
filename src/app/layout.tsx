@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CVL Transcribe — Réunions Lycée Jean Perrin",
+  title: "Transcribe — Transcription audio",
   description:
-    "Enregistrez ou importez l'audio de vos réunions (CVL, CAVL, CA, MDLE) et obtenez une transcription prête pour NotebookLM.",
-  applicationName: "CVL Transcribe",
+    "Enregistrez ou importez un audio (réunions, cours, notes vocales) et obtenez une transcription prête pour NotebookLM.",
+  applicationName: "Transcribe",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "CVL Transcribe",
+    title: "Transcribe",
   },
   formatDetection: {
     telephone: false,

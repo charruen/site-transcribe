@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CVL Transcribe — Lycée Jean Perrin",
-    short_name: "CVL Transcribe",
+    name: "Transcribe",
+    short_name: "Transcribe",
     description:
-      "Enregistrement et transcription de réunions lycéennes (CVL, CAVL, CA, MDLE) avec Gemini Transcribe 1.",
+      "Enregistrement et transcription audio (réunions, cours, notes vocales) avec Gemini Transcribe 1.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
